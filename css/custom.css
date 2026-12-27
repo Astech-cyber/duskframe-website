@@ -1,0 +1,119 @@
+/* duskframe custom utilities — crop marks, marquee, masonry, focus ring */
+
+:root {
+  --ember: #C2410C;
+  --tungsten: #F59E0B;
+  --midnight: #0B1220;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Visible keyboard focus ring in Tungsten Glow */
+:focus-visible {
+  outline: 2px solid var(--tungsten);
+  outline-offset: 3px;
+}
+
+/* L-shaped registration crop marks */
+.crop-mark {
+  position: relative;
+}
+
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.crop-mark::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid var(--ember);
+  border-left: 1px solid var(--ember);
+}
+
+.crop-mark::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid var(--ember);
+  border-right: 1px solid var(--ember);
+}
+
+/* Reveal crop marks only on hover for gallery cards */
+.crop-mark-hover::before,
+.crop-mark-hover::after {
+  opacity: 0;
+}
+
+.crop-mark-hover:hover::before,
+.crop-mark-hover:hover::after,
+.crop-mark-hover:focus-visible::before,
+.crop-mark-hover:focus-visible::after {
+  opacity: 1;
+}
+
+/* Marquee strip */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Masonry grid keeping natural aspect ratios */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  transition: opacity 200ms ease-out, transform 250ms ease-out, border-color 250ms ease-out;
+}
+
+.masonry-item.is-fading {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .masonry-item,
+  .crop-mark::before,
+  .crop-mark::after {
+    transition: none;
+  }
+}

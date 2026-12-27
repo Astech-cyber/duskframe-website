@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Archive — duskframe</title>
+  <meta name="description" content="Selected wedding, portrait, and commercial photography frames by duskframe." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-midnight text-ivory font-sans antialiased selection:bg-ember selection:text-ivory">
+  <div id="header-mount"></div>
+
+  <main class="pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <a href="index.html" class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase text-horizon hover:text-tungsten mb-6 transition-colors">
+        &larr; Back to Home
+      </a>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-horizon mb-2">CURATED ARCHIVE</p>
+          <h1 class="font-display font-semibold text-4xl sm:text-5xl tracking-tight text-ivory">Selected frames.</h1>
+          <p class="text-sm sm:text-base text-fog mt-2">Filter by commission type or click any frame for EXIF notes.</p>
+        </div>
+        <div id="gallery-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="gallery-live" class="sr-only" aria-live="polite"></div>
+      <div id="gallery-grid" class="masonry-grid"></div>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+  <div id="lightbox-mount"></div>
+
+  <script type="module" src="js/pages/work.js"></script>
+</body>
+</html>

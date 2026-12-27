@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Packages &amp; Pricing — duskframe</title>
+  <meta name="description" content="Transparent wedding, portrait, and commercial photography and film packages by duskframe." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-ember selection:text-ivory">
+  <div id="header-mount"></div>
+
+  <main class="pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <a href="index.html" class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase text-ember hover:underline mb-6 transition-colors">
+        &larr; Back to Home
+      </a>
+      <div class="max-w-2xl mb-14">
+        <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember mb-2">INVESTMENT</p>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl tracking-tight text-charcoal">Clear packages. Clear prices.</h1>
+        <p class="text-base text-charcoal/80 mt-3">
+          Every package includes a pre-shoot planning call, a private online gallery, full print rights, and hand-edited delivery.
+        </p>
+      </div>
+
+      <div id="packages-grid"></div>
+
+      <section id="addons" class="mt-20 pt-14 border-t border-sand">
+        <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-ember mb-2">ADD-ONS</p>
+        <h2 class="font-display font-semibold text-3xl text-charcoal mb-8">Tailor your coverage.</h2>
+        <div id="addons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section class="mt-16 rounded-card bg-dusk-blue text-ivory p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-mono text-xs tracking-[0.16em] uppercase text-tungsten mb-2">BOOKING</h3>
+          <p class="text-sm text-fog leading-relaxed">25% retainer holds the date. Balance due 14 days before the shoot.</p>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs tracking-[0.16em] uppercase text-tungsten mb-2">DELIVERY</h3>
+          <p class="text-sm text-fog leading-relaxed">Portraits in 7 days. Commercial in 10 working days. Weddings in 6 weeks.</p>
+        </div>
+        <div>
+          <h3 class="font-mono text-xs tracking-[0.16em] uppercase text-tungsten mb-2">RESCHEDULING</h3>
+          <p class="text-sm text-fog leading-relaxed">One free date change with 30 days notice.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script type="module" src="js/pages/packagesPage.js"></script>
+</body>
+</html>
